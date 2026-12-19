@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مثلث — حلّ أي مثلث وارسمه بمقياس | Eng Amer Karim · AK125</title>
+<meta name="description" content="مثلث: ادخل 3 أضلاع أو ضلعين والزاوية بينهما أو ضلع وزاويتين، والصفحة تحل المثلث كامل بالمسطرة والحاسبة وترسمه بمقياس مع المساحة والنوع.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#eef3ee; --dim:#9fb0a6; --mint:#7fd6a4; --chalk:#e8e6d6; --accent:#f2c14e;
+    --bg:#0b1411; --bg2:#101d18; --board:#14312a; --line:rgba(127,214,164,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(880px 520px at 84% -8%, rgba(127,214,164,.14), transparent 62%),
+      radial-gradient(700px 440px at 4% 106%, rgba(242,193,78,.08), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 60%, #070f0c 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--mint); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(7,15,12,.84); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:8px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#9ff0c4,#3f9a72); color:#06120d; font-weight:800; font-size:12px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(127,214,164,.12); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(140px,19vw,185px); display:block; border-radius:14px; border:1px solid var(--line); background:#0a1712}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:1080px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(16px,3.4vw,30px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.6vw,50px); margin:0 0 10px; font-weight:800;
+     background:linear-gradient(180deg,#f4fff8,#7fd6a4 78%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:640px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .cols{display:grid; grid-template-columns:.95fr 1.05fr; gap:16px; margin-top:18px; align-items:start}
+  @media (max-width:880px){ .cols{grid-template-columns:1fr} }
+
+  .panel{padding:clamp(14px,2.6vw,20px); border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.035)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:var(--mint); letter-spacing:.3px}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{cursor:pointer; font-family:inherit; font-size:13.5px; padding:8px 13px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink)}
+  .chip:hover{background:rgba(127,214,164,.12)}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#9ff0c4,#48a87c); color:#06120d; border-color:#3f9a72; font-weight:700}
+  .fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-top:14px}
+  label.f{display:block; font-size:12px; color:var(--dim); margin-bottom:5px}
+  input[type=number]{width:100%; font-family:ui-monospace,monospace; font-size:15px; color:var(--ink);
+    background:#08130f; border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+  input[type=number]:focus{outline:2px solid rgba(127,214,164,.45); outline-offset:1px}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .btn{cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:10px;
+       border:1px solid #3f9a72; color:#06120d; background:linear-gradient(180deg,#a8f3cb,#4fb98a)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+  .msg{margin-top:12px; font-size:13.5px; padding:10px 14px; border-radius:10px; display:none}
+  .msg.on{display:block}
+  .msg.ok{color:#cdf7e0; background:rgba(127,214,164,.1); border:1px solid rgba(127,214,164,.35)}
+  .msg.err{color:#ffd6d6; background:rgba(240,138,138,.1); border:1px solid rgba(240,138,138,.4)}
+
+  .board{position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--board)}
+  #draw{width:100%; height:auto; display:block}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; margin-top:12px}
+  .stat{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(127,214,164,.06)}
+  .stat b{display:block; font-size:16.5px; font-family:ui-monospace,monospace; color:#eafff4}
+  .stat span{font-size:11.5px; color:var(--dim)}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:var(--mint); margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(8,19,15,.96); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:var(--mint); font-weight:700">مثلث</span>
+  </div>
+  <nav class="top">
+    <a href="#solve">الحل</a>
+    <a href="#board">الرسم</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: سبورة هندسة عليها مثلث مرسوم ومسطرة ومنقلة"></canvas>
+  <div class="scene-cap">
+    <span>سبورة هندسة: مثلث مرسوم بالطباشير، ومنقلة على الرف</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>مثلث</h1>
+    <p>ادخل اللي عندك — 3 أضلاع، أو ضلعين والزاوية بينهم، أو ضلع وزاويتين — والصفحة تحل المثلث كامل وترسمه بمقياس مع المساحة والنوع.</p>
+  </div>
+
+  <div class="cols">
+    <section class="panel" id="solve">
+      <h2>1) المعطيات</h2>
+      <div class="row" id="modes"></div>
+
+      <div class="fields" id="fields"></div>
+
+      <div class="actions">
+        <button class="btn" id="solveBtn">حل المثلث</button>
+        <button class="btn ghost" id="copyBtn">انسخ النتيجة</button>
+        <button class="btn ghost" id="soundBtn" aria-pressed="true">الصوت: مفتوح</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </section>
+
+    <section id="board">
+      <div class="board"><canvas id="draw" width="640" height="520" aria-label="المثلث مرسوم بمقياس"></canvas></div>
+      <div class="stats">
+        <div class="stat"><b id="s-area">—</b><span>المساحة</span></div>
+        <div class="stat"><b id="s-per">—</b><span>المحيط</span></div>
+        <div class="stat"><b id="s-type">—</b><span>نوع المثلث</span></div>
+        <div class="stat"><b id="s-right">—</b><span>قائم؟</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="about" id="about">
+    <h2>عن مثلث</h2>
+    <p>مثلث بيستخدم القوانين الحقيقية: قانون جيب التمام لإيجاد ضلع من ضلعين والزاوية بينهما، وقانون الجيوب لإيجاد الأضلاع من الزوايا، ومجموع زوايا المثلث 180°. المساحة بمعادلة هيرون من الأضلاع التلاتة، والنوع بيتحدد من الأضلاع (متساوي الأضلاع / متساوي الساقين / مختلف) ومن أكبر زاوية (قائم / منفرج / حاد).</p>
+    <div class="grid3">
+      <div class="card"><b>3 طرق حل</b><span>SSS و SAS و AAS — كل طريقة بقوانينها.</span></div>
+      <div class="card"><b>رسم بمقياس</b><span>المثلث بيترسم بأطواله الحقيقية مع تسمية كل ضلع وزاوية.</span></div>
+      <div class="card"><b>فحص الحل</b><span>لو المعطيات مستحيلة (زي 1 و2 و9) الصفحة بتقولك مش مثلث.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var D2R = Math.PI/180, R2D = 180/Math.PI;
+  var MODES = [
+    { id:"sss", name:"3 أضلاع", fields:["a","b","c"] },
+    { id:"sas", name:"ضلعان والزاوية بينهما", fields:["a","b","C"] },
+    { id:"aas", name:"ضلع وزاويتين", fields:["a","A","B"] }
+  ];
+  var LABELS = { a:"الضلع a", b:"الضلع b", c:"الضلع c", A:"الزاوية A°", B:"الزاوية B°", C:"الزاوية C°" };
+  var DEFAULTS = { sss:{a:6,b:5,c:4}, sas:{a:6,b:5,C:60}, aas:{a:6,A:50,B:60} };
+
+  var state = { mode:"sss", vals:{}, result:null };
+  var soundOn = true;
+
+  var elModes = document.getElementById("modes");
+  var elFields = document.getElementById("fields");
+  var elMsg = document.getElementById("msg");
+  var elToast = document.getElementById("toast");
+  var dc = document.getElementById("draw");
+  var dctx = dc.getContext("2d");
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1600);
+  }
+  var actx = null;
+  function beep(f, d){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f || 560;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.22));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.24));
+    }catch(e){}
+  }
+
+  /* ---------- solving ---------- */
+  function solveSSS(a, b, c){
+    if (!(a > 0 && b > 0 && c > 0)) return { error:"كل الأضلاع لازم تكون أكبر من صفر" };
+    if (a + b <= c || a + c <= b || b + c <= a) return { error:"الأضلاع دي مش بتكوّن مثلث (مجموع أي ضلعين لازم يزيد عن التالت)" };
+    var A = Math.acos((b*b + c*c - a*a) / (2*b*c)) * R2D;
+    var B = Math.acos((a*a + c*c - b*b) / (2*a*c)) * R2D;
+    var C = 180 - A - B;
+    return { a:a, b:b, c:c, A:A, B:B, C:C };
+  }
+  function solveSAS(a, b, Cdeg){
+    if (!(a > 0 && b > 0)) return { error:"الضلعين لازم يكونوا أكبر من صفر" };
+    if (!(Cdeg > 0 && Cdeg < 180)) return { error:"الزاوية لازم تكون بين 0 و180" };
+    var C = Cdeg * D2R;
+    var c = Math.sqrt(a*a + b*b - 2*a*b*Math.cos(C));
+    var A = Math.acos((b*b + c*c - a*a) / (2*b*c)) * R2D;
+    var B = 180 - A - Cdeg;
+    return { a:a, b:b, c:c, A:A, B:B, C:Cdeg };
+  }
+  function solveAAS(a, Adeg, Bdeg){
+    if (!(a > 0)) return { error:"الضلع لازم يكون أكبر من صفر" };
+    if (!(Adeg > 0 && Adeg < 180) || !(Bdeg > 0 && Bdeg < 180)) return { error:"الزوايا لازم تكون بين 0 و180" };
+    var C = 180 - Adeg - Bdeg;
+    if (C <= 0) return { error:"مجموع الزاويتين لازم يقل عن 180" };
+    var b = a * Math.sin(Bdeg*D2R) / Math.sin(Adeg*D2R);
+    var c = a * Math.sin(C*D2R) / Math.sin(Adeg*D2R);
+    return { a:a, b:b, c:c, A:Adeg, B:Bdeg, C:C };
+  }
+
+  function classify(t){
+    var s = [t.a, t.b, t.c].slice().sort(function(x, y){ return x - y; });
+    var eps = 1e-6;
+    var eq = (Math.abs(s[0]-s[1]) < 1e-6) + (Math.abs(s[1]-s[2]) < 1e-6) + (Math.abs(s[0]-s[2]) < 1e-6);
+    var sides = eq >= 2 ? "متساوي الأضلاع" : (eq === 1 ? "متساوي الساقين" : "مختلف الأضلاع");
+    var maxAng = Math.max(t.A, t.B, t.C);
+    var kind = maxAng > 90.0001 ? "منفرج الزاوية" : (Math.abs(maxAng - 90) < 0.001 ? "قائم الزاوية" : "حاد الزوايا");
+    return { sides: sides, kind: kind, right: Math.abs(maxAng - 90) < 0.001 };
+  }
+
+  function areaOf(t){
+    var s = (t.a + t.b + t.c) / 2;
+    var v = s*(s-t.a)*(s-t.b)*(s-t.c);
+    return v > 0 ? Math.sqrt(v) : 0;
+  }
+
+  function compute(){
+    var v = state.vals;
+    var r;
+    if (state.mode === "sss") r = solveSSS(Number(v.a), Number(v.b), Number(v.c));
+    else if (state.mode === "sas") r = solveSAS(Number(v.a), Number(v.b), Number(v.C));
+    else r = solveAAS(Number(v.a), Number(v.A), Number(v.B));
+    return r;
+  }
+
+  function solveNow(silent){
+    var r = compute();
+    if (r.error){
+      elMsg.className = "msg on err";
+      elMsg.textContent = r.error;
+      state.result = null;
+      document.getElementById("s-area").textContent = "—";
+      document.getElementById("s-per").textContent = "—";
+      document.getElementById("s-type").textContent = "—";
+      document.getElementById("s-right").textContent = "—";
+      drawTriangle(null);
+      if (!silent) beep(300, 0.2);
+      return null;
+    }
+    var cls = classify(r);
+    r.area = areaOf(r);
+    r.perimeter = r.a + r.b + r.c;
+    r.sides = cls.sides;
+    r.kind = cls.kind;
+    r.right = cls.right;
+    state.result = r;
+
+    elMsg.className = "msg on ok";
+    elMsg.textContent = "مثلث سليم: " + cls.sides + " · " + cls.kind +
+      " · المساحة " + r.area.toFixed(2) + " · المحيط " + r.perimeter.toFixed(2);
+
+    document.getElementById("s-area").textContent = r.area.toFixed(2);
+    document.getElementById("s-per").textContent = r.perimeter.toFixed(2);
+    document.getElementById("s-type").textContent = cls.sides;
+    document.getElementById("s-right").textContent = cls.right ? "أيوه · 90°" : "لأ";
+
+    drawTriangle(r);
+    if (!silent){ beep(700, 0.16); setTimeout(function(){ beep(880, 0.14); }, 120); }
+    return r;
+  }
+
+  /* ---------- drawing ---------- */
+  function drawTriangle(t){
+    var W = dc.width, H = dc.height;
+    dctx.clearRect(0, 0, W, H);
+
+    /* board */
+    var bg = dctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#163a31"); bg.addColorStop(1, "#102b24");
+    dctx.fillStyle = bg; dctx.fillRect(0, 0, W, H);
+
+    /* faint grid like a chalk board */
+    dctx.strokeStyle = "rgba(232,230,214,0.05)"; dctx.lineWidth = 1;
+    for (var x = 0; x < W; x += 40){ dctx.beginPath(); dctx.moveTo(x, 0); dctx.lineTo(x, H); dctx.stroke(); }
+    for (var y = 0; y < H; y += 40){ dctx.beginPath(); dctx.moveTo(0, y); dctx.lineTo(W, y); dctx.stroke(); }
+
+    dctx.direction = "rtl";
+    dctx.textAlign = "center";
+
+    if (!t){
+      dctx.fillStyle = "rgba(232,230,214,0.55)";
+      dctx.font = "600 18px 'Segoe UI', Tahoma, sans-serif";
+      dctx.fillText("ادخل المعطيات ودوس «حل المثلث»", W/2, H/2);
+      dctx.font = "500 14px 'Segoe UI', Tahoma, sans-serif";
+      dctx.fillStyle = "rgba(232,230,214,0.35)";
+      dctx.fillText("Eng Amer Karim · AK125", W/2, H - 16);
+      return;
+    }
+
+    /* place triangle: A at origin, B along x-axis */
+    var pad = 70;
+    var maxSide = Math.max(t.a, t.b, t.c);
+    var scale = Math.min((W - pad*2) / maxSide, (H - pad*2) / (maxSide * 0.9));
+
+    var Ax = pad, Ay = H - pad;
+    var Bx = Ax + t.c * scale, By = Ay;
+    var Cx = Ax + t.b * Math.cos(t.A * D2R) * scale;
+    var Cy = Ay - t.b * Math.sin(t.A * D2R) * scale;
+
+    /* center it a bit */
+    var minX = Math.min(Ax, Bx, Cx), maxX = Math.max(Ax, Bx, Cx);
+    var minY = Math.min(Ay, By, Cy), maxY = Math.max(Ay, By, Cy);
+    var shiftX = (W - (maxX - minX)) / 2 - minX;
+    var shiftY = (H - (maxY - minY)) / 2 - minY;
+    Ax += shiftX; Bx += shiftX; Cx += shiftX;
+    Ay += shiftY; By += shiftY; Cy += shiftY;
+
+    /* fill */
+    dctx.beginPath();
+    dctx.moveTo(Ax, Ay); dctx.lineTo(Bx, By); dctx.lineTo(Cx, Cy); dctx.closePath();
+    dctx.fillStyle = "rgba(127,214,164,0.14)"; dctx.fill();
+    dctx.strokeStyle = "#e8e6d6"; dctx.lineWidth = 3; dctx.stroke();
+
+    /* vertices */
+    [[Ax, Ay, "A"], [Bx, By, "B"], [Cx, Cy, "C"]].forEach(function(p){
+      dctx.beginPath(); dctx.arc(p[0], p[1], 5, 0, Math.PI*2);
+      dctx.fillStyle = "#f2c14e"; dctx.fill();
+      dctx.fillStyle = "#eef3ee";
+      dctx.font = "700 17px 'Segoe UI', Tahoma, sans-serif";
+      dctx.fillText(p[2], p[0], p[1] + (p[1] > H/2 ? 26 : -14));
+    });
+
+    /* side labels */
+    dctx.font = "600 15px ui-monospace, monospace";
+    dctx.fillStyle = "#cfe9dc";
+    label((Ax+Bx)/2, (Ay+By)/2 + 24, "c = " + t.c.toFixed(2));
+    label((Bx+Cx)/2 + 18, (By+Cy)/2, "a = " + t.a.toFixed(2));
+    label((Ax+Cx)/2 - 18, (Ay+Cy)/2, "b = " + t.b.toFixed(2));
+
+    function label(x, y, txt){
+      var w = dctx.measureText(txt).width;
+      dctx.fillStyle = "rgba(16,43,36,0.92)";
+      dctx.fillRect(x - w/2 - 6, y - 15, w + 12, 21);
+      dctx.fillStyle = "#cfe9dc";
+      dctx.fillText(txt, x, y);
+    }
+
+    /* angle marks with values */
+    angleMark(Ax, Ay, Bx, By, Cx, Cy, t.A, "A");
+    angleMark(Bx, By, Ax, Ay, Cx, Cy, t.B, "B");
+    angleMark(Cx, Cy, Ax, Ay, Bx, By, t.C, "C");
+
+    function angleMark(vx, vy, p1x, p1y, p2x, p2y, deg, name){
+      var a1 = Math.atan2(p1y - vy, p1x - vx);
+      var a2 = Math.atan2(p2y - vy, p2x - vx);
+      var r = 34;
+      dctx.beginPath();
+      dctx.arc(vx, vy, r, Math.min(a1, a2), Math.max(a1, a2));
+      dctx.strokeStyle = "rgba(242,193,78,0.8)"; dctx.lineWidth = 2; dctx.stroke();
+      var mid = (a1 + a2) / 2;
+      var tx = vx + Math.cos(mid) * (r + 20);
+      var ty = vy + Math.sin(mid) * (r + 20);
+      dctx.fillStyle = "#f2c14e";
+      dctx.font = "600 13px ui-monospace, monospace";
+      dctx.fillText(name + " " + deg.toFixed(1) + "°", tx, ty);
+    }
+
+    dctx.fillStyle = "rgba(232,230,214,0.35)";
+    dctx.font = "500 13px 'Segoe UI', Tahoma, sans-serif";
+    dctx.fillText("Eng Amer Karim · AK125", W/2, H - 10);
+  }
+
+  /* ---------- UI ---------- */
+  function renderFields(){
+    elFields.innerHTML = "";
+    var m = MODES.filter(function(x){ return x.id === state.mode; })[0];
+    m.fields.forEach(function(f){
+      var wrap = document.createElement("div");
+      var lab = document.createElement("label");
+      lab.className = "f"; lab.textContent = LABELS[f];
+      lab.setAttribute("for", "in-" + f);
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.step = "0.1"; inp.min = "0"; inp.id = "in-" + f;
+      inp.value = (state.vals[f] !== undefined ? state.vals[f] : "");
+      inp.addEventListener("input", function(){
+        state.vals[f] = this.value;
+        if (state.result) solveNow(true);
+      });
+      wrap.appendChild(lab); wrap.appendChild(inp);
+      elFields.appendChild(wrap);
+    });
+  }
+
+  MODES.forEach(function(m){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = m.name;
+    b.setAttribute("aria-pressed", String(m.id === state.mode));
+    b.addEventListener("click", function(){
+      state.mode = m.id;
+      state.vals = Object.assign({}, DEFAULTS[m.id]);
+      state.result = null;
+      Array.prototype.forEach.call(elModes.children, function(c){
+        c.setAttribute("aria-pressed", String(c === b));
+      });
+      elMsg.className = "msg";
+      renderFields();
+      solveNow(true);
+      beep(520, 0.14);
+    });
+    elModes.appendChild(b);
+  });
+
+  document.getElementById("solveBtn").addEventListener("click", function(){
+    var r = solveNow(false);
+    if (r) toast("اتحل");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var r = state.result;
+    if (!r){ toast("احل المثلث الأول"); return; }
+    var lines = ["مثلث — Eng Amer Karim · AK125", ""];
+    lines.push("a = " + r.a.toFixed(3) + " · b = " + r.b.toFixed(3) + " · c = " + r.c.toFixed(3));
+    lines.push("A = " + r.A.toFixed(2) + "° · B = " + r.B.toFixed(2) + "° · C = " + r.C.toFixed(2) + "°");
+    lines.push("المساحة = " + r.area.toFixed(2) + " · المحيط = " + r.perimeter.toFixed(2));
+    lines.push("النوع: " + r.sides + " · " + r.kind);
+    var txt = lines.join("\n");
+    function ok(){ toast("النتيجة اتنسخت"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+
+  var sBtn = document.getElementById("soundBtn");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(660, 0.12);
+  });
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scene: chalkboard with a drawn triangle ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(130, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var wall = ctx.createLinearGradient(0,0,0,H);
+    wall.addColorStop(0,"#0d1c17"); wall.addColorStop(1,"#08120e");
+    ctx.fillStyle = wall; ctx.fillRect(0,0,W,H);
+
+    /* chalkboard */
+    var bx = W*0.08, by = H*0.12, bw = W*0.58, bh = H*0.70;
+    ctx.fillStyle = "#16362d"; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = "rgba(180,140,90,0.55)"; ctx.lineWidth = 4;
+    ctx.strokeRect(bx, by, bw, bh);
+
+    /* drawn triangle with slow "writing" reveal */
+    var prog = (Math.sin(t*0.35)*0.5 + 0.5);
+    var p1 = [bx + bw*0.18, by + bh*0.80];
+    var p2 = [bx + bw*0.80, by + bh*0.78];
+    var p3 = [bx + bw*0.52, by + bh*0.20];
+    ctx.strokeStyle = "rgba(232,230,214,0.85)"; ctx.lineWidth = 2.4;
+    var pts = [p1, p2, p3, p1];
+    var totalSegs = 3;
+    var upto = prog * totalSegs;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var s = 0; s < totalSegs; s++){
+      var f = Math.max(0, Math.min(1, upto - s));
+      if (f <= 0) break;
+      var ax = pts[s][0], ay = pts[s][1], bx2 = pts[s+1][0], by2 = pts[s+1][1];
+      ctx.lineTo(ax + (bx2-ax)*f, ay + (by2-ay)*f);
+    }
+    ctx.stroke();
+
+    /* angle arc */
+    ctx.beginPath();
+    ctx.arc(p3[0], p3[1], 18, Math.PI*0.62, Math.PI*1.15);
+    ctx.strokeStyle = "rgba(242,193,78,0.7)"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    /* chalk dust */
+    for (var i = 0; i < 14; i++){
+      var dx = bx + ((i*97 + t*6) % bw);
+      var dy = by + ((i*53) % bh);
+      ctx.beginPath(); ctx.arc(dx, dy, 0.9, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(232,230,214," + (0.05 + 0.10*Math.abs(Math.sin(t + i))).toFixed(2) + ")";
+      ctx.fill();
+    }
+
+    /* shelf with protractor + ruler */
+    var sy = H*0.88;
+    ctx.fillStyle = "#3a2a1c"; ctx.fillRect(0, sy, W, H-sy);
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(0, sy, W, 2);
+
+    var px = W*0.78, py = sy - 2, pr = Math.min(W*0.055, 26);
+    ctx.beginPath(); ctx.arc(px, py, pr, Math.PI, Math.PI*2);
+    ctx.strokeStyle = "rgba(232,230,214,0.6)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, pr*0.55, Math.PI, Math.PI*2);
+    ctx.strokeStyle = "rgba(232,230,214,0.25)"; ctx.lineWidth = 1; ctx.stroke();
+
+    ctx.fillStyle = "rgba(217,178,106,0.8)";
+    ctx.fillRect(W*0.86, sy - 7, Math.min(W*0.11, 70), 6);
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    for (var k = 1; k < 8; k++){
+      ctx.fillRect(W*0.86 + k*Math.min(W*0.11, 70)/8, sy - 7, 1, 4);
+    }
+
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.3,W/2,H*0.5,H*1.05);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.5)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__mosalas = {
+    modes: MODES.map(function(m){ return m.id; }),
+    set: function(mode, vals){
+      state.mode = mode || state.mode;
+      state.vals = Object.assign({}, vals || DEFAULTS[state.mode]);
+      Array.prototype.forEach.call(elModes.children, function(c, i){
+        c.setAttribute("aria-pressed", String(MODES[i].id === state.mode));
+      });
+      renderFields();
+      var r = solveNow(true);
+      return r ? {
+        a:Number(r.a.toFixed(3)), b:Number(r.b.toFixed(3)), c:Number(r.c.toFixed(3)),
+        A:Number(r.A.toFixed(2)), B:Number(r.B.toFixed(2)), C:Number(r.C.toFixed(2)),
+        area:Number(r.area.toFixed(3)), perimeter:Number(r.perimeter.toFixed(3)),
+        sides:r.sides, kind:r.kind, right:r.right
+      } : { error: elMsg.textContent };
+    },
+    state: state
+  };
+
+  state.vals = Object.assign({}, DEFAULTS.sss);
+  renderFields();
+  solveNow(true);
+})();
+</script>
+</body>
+</html>
